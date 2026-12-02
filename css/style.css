@@ -1041,16 +1041,6 @@ body.landing .affiliation-body p {
   display: block;
 }
 
-#founder-list.people-grid {
-  grid-template-columns: 1fr;
-}
-
-@media (min-width: 640px) {
-  #core-team-list.people-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 .affiliation-grid {
   list-style: none;
   display: grid;
