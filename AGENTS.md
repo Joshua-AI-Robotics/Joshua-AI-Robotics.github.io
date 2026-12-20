@@ -81,7 +81,7 @@ count stability, direct tab links, keyboard navigation and narrow layouts. Verif
 that a newly committed device appears through regeneration without editing the
 website's target list. No check may open hardware or launch Joshua runtime.
 
-## Portrait and prompt illustration
+## Portrait and onboarding prompt
 
 Hye-Sung Moon's portrait is the local, unmodified snapshot at
 [people/hye-sung-moon-linkedin.jpg](assets/images/people/hye-sung-moon-linkedin.jpg),
@@ -91,16 +91,17 @@ portrait override; other people continue using their configured GitHub avatars.
 Refresh this asset deliberately when requested rather than hotlinking an expiring
 LinkedIn CDN URL.
 
-The prompt GIF illustrates an AI assistant using Joshua MCP. Show discovery,
-configuration preparation and validation. Current MCP adapters are read-only;
-do not depict direct motor commands, automatic flashing or physical qualification.
-Use a recognizable AI-assistant window with an assistant message, prompt composer
-and Joshua MCP tool label. Keep the page white. The animation plays once in under
-five seconds and settles on the completed prompt; there is no pause/play text
-button. Provide a static reduced-motion fallback. GIFs are illustrative images,
-not a working chat input.
+The Project tab includes a live, selectable coding-agent prompt and a direct
+step-by-step actuator guide link in place of the former MCP prompt GIF. Keep the
+page white and keep the visible HTML prompt text as the single source of truth
+copied by `js/prompt-demo.js`, with no hidden commands, external libraries,
+installer selectors, or local app automation. Reveal the copy button only when
+JavaScript runs, announce copy status politely, and fall back to selecting the
+visible prompt with manual copy instructions when clipboard access is unavailable
+or denied.
 
-Regenerate the desktop/mobile GIF and PNG variants with
-`python3 scripts/generate_prompt_demo.py`. Authoring requires Pillow and DejaVu
-Sans (or `--font /path/to/font.ttf`); site builds use the committed images and
-need neither dependency. Update the image alt text when changing the prompt.
+Keep the example prompt immediately usable without blanks, scoped to software
+work and verification in a scratch preset without touching real hardware, host
+setup, flashing, or runtime launch. Keep the reviewed Joshua revision note in
+source comments rather than visible copy, and do not modify legacy prompt image
+assets unless explicitly requested.
