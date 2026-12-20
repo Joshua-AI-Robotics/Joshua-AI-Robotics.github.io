@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JOSHUA — Joint open-source hub for universal automation</title>
-  <meta name="description" content="Build robots from reusable components with Joshua: a configuration-driven ROS 2 framework with hardware discovery and configuration validation through Joshua MCP.">
+  <meta name="description" content="Build robots from reusable components with Joshua, a configuration-driven ROS 2 framework with guided hardware integration and an open hardware catalog.">
   <link rel="canonical" href="https://joshua-ai-robotics.org/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JOSHUA">
   <meta property="og:title" content="JOSHUA — Joint open-source hub for universal automation">
-  <meta property="og:description" content="Build robots from reusable components with Joshua: a configuration-driven ROS 2 framework with hardware discovery and configuration validation through Joshua MCP.">
+  <meta property="og:description" content="Build robots from reusable components with Joshua, a configuration-driven ROS 2 framework with guided hardware integration and an open hardware catalog.">
   <meta property="og:url" content="https://joshua-ai-robotics.org/">
   <meta property="og:image" content="https://joshua-ai-robotics.org/assets/images/logo.png">
   <meta property="og:image:type" content="image/png">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Joshua's blue geometric logo.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="JOSHUA — Joint open-source hub for universal automation">
-  <meta name="twitter:description" content="Build robots from reusable components with Joshua: a configuration-driven ROS 2 framework with hardware discovery and configuration validation through Joshua MCP.">
+  <meta name="twitter:description" content="Build robots from reusable components with Joshua, a configuration-driven ROS 2 framework with guided hardware integration and an open hardware catalog.">
   <meta name="twitter:image" content="https://joshua-ai-robotics.org/assets/images/logo.png">
   <meta name="twitter:image:alt" content="Joshua's blue geometric logo.">
   <link rel="stylesheet" href="css/style.css">
@@ -58,13 +58,30 @@
       <p class="lead lead-follow">
         Define your robot’s devices and pipelines in a single configuration, then reuse the same interfaces across different setups. Explore the catalog to see what is integrated, what has been tested, and under which conditions.
       </p>
-      <figure class="prompt-demo" id="prompt-demo">
-        <picture>
-          <source media="(max-width: 560px)" srcset="assets/images/joshua-mcp-prompt-mobile.png" data-static-src="assets/images/joshua-mcp-prompt-mobile.png" data-animated-src="assets/images/joshua-mcp-prompt-mobile.gif">
-          <img src="assets/images/joshua-mcp-prompt.png" data-static-src="assets/images/joshua-mcp-prompt.png" data-animated-src="assets/images/joshua-mcp-prompt.gif" width="1280" height="560" alt="AI assistant chat example: Build and validate my robot arm’s control pipeline with Joshua MCP.">
-        </picture>
-      </figure>
-      <p class="prompt-explanation">Use your AI assistant with <a href="https://github.com/Joshua-AI-Robotics/Joshua/blob/develop/docs/MCP_SETUP.md" target="_blank" rel="noopener noreferrer">Joshua MCP</a> to discover hardware, prepare configurations, and validate your robot setup.</p>
+      <section class="prompt-demo" id="prompt-demo" aria-labelledby="prompt-heading">
+        <h2 class="prompt-heading" id="prompt-heading">Add hardware to Joshua</h2>
+        <p class="prompt-howto">Paste this into your coding agent. Swap the first line for your task.</p>
+        <div class="prompt-composer">
+          <!-- Reviewed Joshua revision e0dd5022c5fb1c6eaae0973b5c4c32bae4e43181 is from Joshua PR 206 because default develop currently has the old SKILL.md and lacks docs/skills/joshua-guided-integration/references/add-actuator.md. The short SHA e0dd5022 is for a fresh normal clone only. Do not switch an existing checkout. -->
+          <p class="prompt-text" id="prompt-text" tabindex="0"><strong>Add a NEMA17 lift actuator on ESP32 STEP_DIR channel 0 in Joshua.</strong>
+
+Use my Joshua checkout if it contains docs/skills/joshua-guided-integration/references/add-actuator.md. Otherwise clone https://github.com/Joshua-AI-Robotics/Joshua into a new folder. If that file is missing, try revision e0dd5022 only in the new clone. Stop if still missing.
+
+Follow AGENTS.md and docs/skills/joshua-guided-integration/SKILL.md. Ask only for missing details. Create and validate a scratch preset. No host setup, device access, flashing or robot launch.</p>
+          <div class="prompt-toolbar">
+            <p class="prompt-status" id="prompt-status" role="status" aria-live="polite"></p>
+            <noscript><p class="prompt-noscript">Select the prompt above and copy it into your coding agent.</p></noscript>
+            <button type="button" class="prompt-copy-btn" id="prompt-copy-btn" hidden>
+              <svg class="prompt-copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span class="prompt-copy-label">Copy prompt</span>
+            </button>
+          </div>
+        </div>
+        <p class="prompt-diy"><a class="prompt-diy-link" href="https://github.com/Joshua-AI-Robotics/Joshua/blob/e0dd5022c5fb1c6eaae0973b5c4c32bae4e43181/docs/skills/joshua-guided-integration/references/add-actuator.md" target="_blank" rel="noopener noreferrer">Walk through the ESP32 and NEMA17 example →</a></p>
+      </section>
     </div>
 
     <figure class="landing-figure">
