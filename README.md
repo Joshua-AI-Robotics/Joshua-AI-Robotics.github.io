@@ -1,14 +1,14 @@
 # Joshua AI Robotics Website
 
-One-page site for [joshua-ai-robotics.org](https://joshua-ai-robotics.org) with a framework introduction, AI demo and diagram, followed by GitHub links and a searchable hardware/device-software catalog for [Joshua](https://github.com/Joshua-AI-Robotics/Joshua).
+One-page site for [joshua-ai-robotics.org](https://joshua-ai-robotics.org) with a framework introduction and AI demo, followed by GitHub links and a searchable hardware/device-software catalog for [Joshua](https://github.com/Joshua-AI-Robotics/Joshua).
 
-The **About Us** tab contains the introduction and affiliations configured in [site-content.js](js/site-content.js).
+The **About Us** tab contains the introduction and **Our Partners** section configured in [site-content.js](js/site-content.js).
 
 Full documentation lives on GitHub: [Joshua guide and quick start](https://github.com/Joshua-AI-Robotics/Joshua/blob/develop/AGENTS.md#quick-start).
 
 ## Integration catalog
 
-The catalog appears at the bottom of Project, below the AI demo, diagram and
+The catalog appears at the bottom of Project, below the AI demo and
 GitHub links. A divider and “Joshua in Numbers” introduction explain the counts. `index.html#project`
 opens the full overview; `index.html#integrations` jumps to its catalog section.
 

@@ -8,7 +8,7 @@ window.JOSHUA_SITE = {
       'We connect researchers, engineers, and partner labs who want robotics software that is modular, reproducible, and practical on real hardware.',
     introFollowHtml:
       'We are based in the San Francisco Bay Area and work with collaborators locally and around the world.',
-    affiliationsNote: 'Research groups and partners collaborating on Joshua.',
+    affiliationsNote: 'We collaborate with research institutions and industry partners to advance open-source robotics.',
   },
 
   /**
@@ -60,7 +60,7 @@ window.JOSHUA_SITE = {
 
   function renderAffiliations(container, list) {
     if (!list.length) {
-      container.innerHTML = '<p class="panel-note">No affiliations listed.</p>';
+      container.innerHTML = '<p class="panel-note">No partners listed.</p>';
       return;
     }
     container.innerHTML = list

@@ -809,20 +809,6 @@ body.landing .panel-heading {
   border: none;
 }
 
-.landing-figure {
-  margin: 0 auto 3.5rem;
-  text-align: center;
-  max-width: 520px;
-}
-
-.landing-figure img {
-  width: 100%;
-  height: auto;
-  border: none;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
-}
-
 .cta-block {
   display: flex;
   flex-direction: column;
