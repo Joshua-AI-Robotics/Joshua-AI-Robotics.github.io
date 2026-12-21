@@ -884,10 +884,6 @@ body.landing .panel-heading {
   margin-top: 2.5rem;
 }
 
-body.landing .panel-heading:first-of-type {
-  margin-top: 0;
-}
-
 body.landing .panel-note {
   color: var(--ink-secondary);
   text-align: center;
@@ -927,32 +923,6 @@ body.landing .panel-note {
   margin-top: 1rem;
 }
 
-.people-grid {
-  list-style: none;
-  display: grid;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-}
-
-@media (min-width: 480px) {
-  .people-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.person-card {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem;
-  background: var(--color-bg-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-}
-
-body.landing .person-card,
 body.landing .affiliation-card {
   background: var(--surface-elevated);
   border: 1px solid var(--divider);
@@ -960,85 +930,14 @@ body.landing .affiliation-card {
   box-shadow: none;
 }
 
-body.landing .person-info h3,
 body.landing .affiliation-body h3 {
   color: var(--ink);
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-body.landing .person-role,
-body.landing .person-timeline,
 body.landing .affiliation-body p {
   color: var(--ink-secondary);
-}
-
-.person-avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.person-avatar-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-primary);
-  color: #fff;
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.person-info h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  margin-bottom: 0.15rem;
-}
-
-.person-role,
-.person-timeline {
-  font-size: 0.85rem;
-  color: var(--color-text-light);
-  margin-bottom: 0.35rem;
-}
-
-.person-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.person-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.person-link-github {
-  color: #24292f;
-}
-
-.person-link-github:hover {
-  color: var(--color-primary);
-}
-
-.person-link-linkedin {
-  color: #0a66c2;
-}
-
-.person-link-linkedin:hover {
-  color: #004182;
-}
-
-.person-link .link-icon {
-  flex-shrink: 0;
-  display: block;
 }
 
 .affiliation-grid {

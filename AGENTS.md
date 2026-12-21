@@ -81,15 +81,7 @@ count stability, direct tab links, keyboard navigation and narrow layouts. Verif
 that a newly committed device appears through regeneration without editing the
 website's target list. No check may open hardware or launch Joshua runtime.
 
-## Portrait and prompt illustration
-
-Hye-Sung Moon's portrait is the local, unmodified snapshot at
-[people/hye-sung-moon-linkedin.jpg](assets/images/people/hye-sung-moon-linkedin.jpg),
-retrieved on 2026-11-18 from the public
-[LinkedIn profile](https://www.linkedin.com/in/hyesungmoon). This is an explicit
-portrait override; other people continue using their configured GitHub avatars.
-Refresh this asset deliberately when requested rather than hotlinking an expiring
-LinkedIn CDN URL.
+## Prompt illustration
 
 The prompt GIF illustrates an AI assistant using Joshua MCP. Show discovery,
 configuration preparation and validation. Current MCP adapters are read-only;
