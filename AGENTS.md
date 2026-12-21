@@ -1,7 +1,7 @@
 # Joshua public website
 
 Preserve the existing white layout, typography and About Us content.
-Start Project with its introduction and AI demo. Keep the integration catalog
+Start Project with its introduction. Keep the integration catalog
 last within Project, after the GitHub links. Introduce its counts
 with a divider, the visible “Joshua in Numbers” heading and a short explanation
 of what is counted. There is no separate Integrations tab. Show two large counts together, one search
@@ -80,19 +80,3 @@ cross-kind search, candidate and unsupported statuses, empty results, show-more,
 count stability, direct tab links, keyboard navigation and narrow layouts. Verify
 that a newly committed device appears through regeneration without editing the
 website's target list. No check may open hardware or launch Joshua runtime.
-
-## Prompt illustration
-
-The prompt GIF illustrates an AI assistant using Joshua MCP. Show discovery,
-configuration preparation and validation. Current MCP adapters are read-only;
-do not depict direct motor commands, automatic flashing or physical qualification.
-Use a recognizable AI-assistant window with an assistant message, prompt composer
-and Joshua MCP tool label. Keep the page white. The animation plays once in under
-five seconds and settles on the completed prompt; there is no pause/play text
-button. Provide a static reduced-motion fallback. GIFs are illustrative images,
-not a working chat input.
-
-Regenerate the desktop/mobile GIF and PNG variants with
-`python3 scripts/generate_prompt_demo.py`. Authoring requires Pillow and DejaVu
-Sans (or `--font /path/to/font.ttf`); site builds use the committed images and
-need neither dependency. Update the image alt text when changing the prompt.

@@ -1,6 +1,6 @@
 # Joshua AI Robotics Website
 
-One-page site for [joshua-ai-robotics.org](https://joshua-ai-robotics.org) with a framework introduction and AI demo, followed by GitHub links and a searchable hardware/device-software catalog for [Joshua](https://github.com/Joshua-AI-Robotics/Joshua).
+One-page site for [joshua-ai-robotics.org](https://joshua-ai-robotics.org) with a framework introduction followed by GitHub links and a searchable hardware/device-software catalog for [Joshua](https://github.com/Joshua-AI-Robotics/Joshua).
 
 The **About Us** tab contains the introduction and **Our Partners** section configured in [site-content.js](js/site-content.js).
 
@@ -8,8 +8,7 @@ Full documentation lives on GitHub: [Joshua guide and quick start](https://githu
 
 ## Integration catalog
 
-The catalog appears at the bottom of Project, below the AI demo and
-GitHub links. A divider and “Joshua in Numbers” introduction explain the counts. `index.html#project`
+The catalog appears at the bottom of Project, below the GitHub links. A divider and “Joshua in Numbers” introduction explain the counts. `index.html#project`
 opens the full overview; `index.html#integrations` jumps to its catalog section.
 
 [AGENTS.md](AGENTS.md) owns the device-addition rule, hardware/software scope,
