@@ -1,6 +1,8 @@
-# Joshua AI Robotics Website
+# Joshua Robotics Website
 
 One-page site for [joshua-ai-robotics.org](https://joshua-ai-robotics.org) with a framework introduction followed by GitHub links and a searchable hardware/device-software catalog for [Joshua](https://github.com/Joshua-AI-Robotics/Joshua).
+
+The name JOSHUA originally stood for **Joint Open-Source Hub for Universal Automation**.
 
 The **About Us** tab contains the introduction and **Our Partners** section configured in [site-content.js](js/site-content.js).
 
