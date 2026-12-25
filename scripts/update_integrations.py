@@ -46,6 +46,23 @@ LEGACY_ATTESTATION = {
 }
 
 
+LEGACY_SOFTWARE_SCOPE = {
+    "alsa-project-alsa-lib": ["audio-capture"],
+    "opencv-opencv": ["image-capture"],
+    "openethercatsociety-soem": ["ethercat-host"],
+    "openethercatsociety-soes": ["ethercat-device"],
+    "pybricks-pybricksdev": ["ble-tooling"],
+}
+LEGACY_SOFTWARE_ATTESTATION = {
+    "basis": "Project owner confirmed existing integrated device software as verified "
+    "and integrated; historical validation attestation, not a newly executed "
+    "or independently reviewed test.",
+    "date": "2026-12-25",
+    "reference": "https://github.com/joshuarobotics/Joshua/pull/214",
+    "reviewed_by": "hsmoon5458",
+}
+
+
 def reviewed_at(record):
     """Require attributed, ordered review evidence; keep identities out of output."""
     if not all(
@@ -153,15 +170,21 @@ def qualified(record, paths):
         for cap in review["capabilities"]
     }
     legacy = record["integration"].get("legacy_attestation")
-    legacy_caps = LEGACY_HARDWARE_SCOPE.get(record["id"])
-    if (
-        record["kind"] != "software"
-        and legacy_caps
-        and legacy == dict(LEGACY_ATTESTATION, capabilities=legacy_caps)
-        and set(legacy_caps) <= set(record.get("capabilities", []))
-        and not set(legacy_caps) & conflicts
-    ):
-        return True
+    if record["kind"] == "software":
+        legacy_caps = LEGACY_SOFTWARE_SCOPE.get(record["id"])
+        legacy_template = LEGACY_SOFTWARE_ATTESTATION
+    else:
+        legacy_caps = LEGACY_HARDWARE_SCOPE.get(record["id"])
+        legacy_template = LEGACY_ATTESTATION
+    if legacy:
+        if (
+            not legacy_caps
+            or legacy != dict(legacy_template, capabilities=legacy_caps)
+            or not set(legacy_caps) <= set(record.get("capabilities", []))
+        ):
+            return False
+        if not set(legacy_caps) & conflicts:
+            return True
     for review in active:
         review_time = reviewed_at(review)
         ids = review.get("run_ids", [])
@@ -394,6 +417,12 @@ def build(root, revision):
                     entry["capabilities"] = record.get("capabilities", [])
                     entry["status"] = record["integration"]["status"]
                     entry["integrated"] = entry["status"] == "integrated"
+                    if entry["integrated"] and record["integration"].get(
+                        "legacy_attestation"
+                    ):
+                        entry["qualification_basis"] = (
+                            "owner-attested historical validation"
+                        )
                     entry["implementation_url"] = (
                         repository + catalog_directory + "software/" + ident + ".json"
                     )
