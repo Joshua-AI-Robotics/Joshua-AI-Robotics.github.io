@@ -10,7 +10,7 @@
   var resultLabel = document.getElementById('integration-result-label');
   // A cached legacy data file must never reintroduce implementation-only positives.
   function entryForDisplay(entry, kind) {
-    var integrated = data.qualification_policy_version === 1 &&
+    var integrated = data.qualification_policy_version === 2 &&
       entry.integrated === true && entry.status === 'integrated';
     return Object.assign({}, entry, {
       kind: kind,
@@ -54,7 +54,8 @@
       link.rel = 'noopener noreferrer';
       var note = document.createElement('p');
       note.textContent = entry.kind + ' · ' + entry.vendor +
-        (entry.description ? ' · ' + entry.description : '');
+        (entry.description ? ' · ' + entry.description : '') +
+        (entry.qualification_basis ? ' · ' + entry.qualification_basis : '');
       identity.append(link, note);
       var status = document.createElement('span');
       status.className = 'integration-status';
@@ -69,7 +70,7 @@
         'No matching targets. Try another device, driver, vendor, or status.';
     } else {
       resultLabel.textContent = matches.length ? 'Integrated hardware and device software' :
-        'No integrations currently meet the verification and validation requirements. Search the catalog for candidates.';
+        'No integrations currently meet the implementation, validation and review requirements. Search the catalog for candidates.';
     }
     more.hidden = matches.length <= visible;
     if (!more.hidden) more.textContent = 'Show more (' + (matches.length - visible) + ' remaining)';

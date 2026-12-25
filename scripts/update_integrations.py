@@ -23,7 +23,27 @@ SOFTWARE_CATEGORIES = (
     "Device communication",
 )
 STATUSES = ("candidate", "integrated", "unsupported", "retired")
-QUALIFICATION_POLICY = {"version": 1, "integrated_status": "verified_and_validated"}
+QUALIFICATION_POLICY = {
+    "version": 2,
+    "integrated_status": "implemented_validated_reviewed",
+}
+LEGACY_HARDWARE_SCOPE = {
+    "espressif-esp32-devkitc": ["uart"],
+    "feetech-sts3215": ["position-command", "position-feedback"],
+    "hlds-lds-01": ["range-scan"],
+    "nvidia-jetson-orin-nano-devkit": ["digital-io"],
+    "pjrc-teensy-41": ["usb-serial"],
+    "raspberry-pi-5": ["digital-io"],
+    "sunplus-spca2281-xwf-1080p": ["image-capture"],
+    "ti-lp-am243": ["uart"],
+}
+LEGACY_ATTESTATION = {
+    "basis": "Project owner confirmed existing integrated hardware; historical validation "
+    "attestation, not a newly executed or independently reviewed test.",
+    "date": "2026-12-25",
+    "reference": "https://github.com/joshuarobotics/Joshua/pull/213",
+    "reviewed_by": "hsmoon5458",
+}
 
 
 def reviewed_at(record):
@@ -132,6 +152,16 @@ def qualified(record, paths):
         if review["status"] in ("limited", "unsupported", "regression")
         for cap in review["capabilities"]
     }
+    legacy = record["integration"].get("legacy_attestation")
+    legacy_caps = LEGACY_HARDWARE_SCOPE.get(record["id"])
+    if (
+        record["kind"] != "software"
+        and legacy_caps
+        and legacy == dict(LEGACY_ATTESTATION, capabilities=legacy_caps)
+        and set(legacy_caps) <= set(record.get("capabilities", []))
+        and not set(legacy_caps) & conflicts
+    ):
+        return True
     for review in active:
         review_time = reviewed_at(review)
         ids = review.get("run_ids", [])
@@ -284,7 +314,7 @@ def build(root, revision):
     result = {
         "snapshot_date": targets["snapshot_date"],
         "joshua_revision": revision,
-        "qualification_policy_version": 1 if policy else 0,
+        "qualification_policy_version": 2 if policy else 0,
     }
     repository = "https://github.com/joshuarobotics/Joshua/blob/" + revision + "/"
     for kind in ("hardware", "software"):
@@ -334,6 +364,12 @@ def build(root, revision):
                     if not policy and entry["status"] == "integrated":
                         entry["status"] = "candidate"
                     entry["integrated"] = entry["status"] == "integrated"
+                    if entry["integrated"] and device["integration"].get(
+                        "legacy_attestation"
+                    ):
+                        entry["qualification_basis"] = (
+                            "owner-attested historical validation"
+                        )
                     if catalog_id in exclusions:
                         if (
                             not isinstance(exclusions[catalog_id], str)

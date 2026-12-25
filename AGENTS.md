@@ -14,7 +14,7 @@ independent of the search query. Keep source links labeled with directories.
 Joshua's `docs/hardware_catalog/<id>.json` owns each device's identity,
 implementation status and validation history. A device integration must add or
 update that single file in the same Joshua change. Keep candidate, integrated,
-unsupported and retired statuses accurate. Integrated means verified and validated under Joshua for an explicitly reviewed scope, not merely implemented. The website consumes the core qualification policy and evidence status;
+unsupported and retired statuses accurate. Integrated means implemented, validated under Joshua, and reviewed for a recorded scope. The website consumes the core qualification policy and evidence status;
 do not copy test outcomes, validator identities or operating procedures here.
 
 The [generator](scripts/update_integrations.py) imports every committed device

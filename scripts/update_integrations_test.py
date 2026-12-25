@@ -240,6 +240,22 @@ class CatalogGenerationTest(unittest.TestCase):
             json.dumps(record),
         )
 
+    def test_legacy_attestation_requires_exact_existing_model_and_scope(self):
+        record = copy.deepcopy(self.device)
+        record.update(id="pjrc-teensy-41", capabilities=["usb-serial"])
+        record["integration"].update(
+            implemented=True,
+            legacy_attestation=dict(
+                generator.LEGACY_ATTESTATION, capabilities=["usb-serial"]
+            ),
+        )
+        self.assertTrue(generator.qualified(record, set()))
+        record["id"] = "unlisted-board"
+        self.assertFalse(generator.qualified(record, set()))
+        record["id"] = "pjrc-teensy-41"
+        record["kind"] = "software"
+        self.assertFalse(generator.qualified(record, set()))
+
     def test_policy_imports_and_qualifies_only_authoritative_records(self):
         self.enable_policy()
         self.write_device(self.qualification_record(self.device))
@@ -247,7 +263,7 @@ class CatalogGenerationTest(unittest.TestCase):
         self.write_software(self.software_record("another-candidate"))
         self.commit()
         result = self.build()
-        self.assertEqual(result["qualification_policy_version"], 1)
+        self.assertEqual(result["qualification_policy_version"], 2)
         self.assertTrue(result["hardware"][0]["integrated"])
         software = {entry["id"]: entry for entry in result["software"]}
         self.assertEqual(set(software), {"capture-library", "another-candidate"})
