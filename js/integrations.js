@@ -8,10 +8,20 @@
   var list = document.getElementById('integration-list');
   var more = document.getElementById('integration-more');
   var resultLabel = document.getElementById('integration-result-label');
+  // A cached legacy data file must never reintroduce implementation-only positives.
+  function entryForDisplay(entry, kind) {
+    var integrated = data.qualification_policy_version === 1 &&
+      entry.integrated === true && entry.status === 'integrated';
+    return Object.assign({}, entry, {
+      kind: kind,
+      integrated: integrated,
+      status: !integrated && entry.status === 'integrated' ? 'candidate' : entry.status
+    });
+  }
   var entries = data.hardware.map(function (entry) {
-    return Object.assign({}, entry, { kind: 'Hardware' });
+    return entryForDisplay(entry, 'Hardware');
   }).concat(data.software.map(function (entry) {
-    return Object.assign({}, entry, { kind: 'Device software' });
+    return entryForDisplay(entry, 'Device software');
   }));
   var labels = {
     integrated: 'Integrated', candidate: 'Candidate', unsupported: 'Unsupported', retired: 'Retired'
@@ -58,15 +68,18 @@
         matches.length + (matches.length === 1 ? ' result' : ' results') :
         'No matching targets. Try another device, driver, vendor, or status.';
     } else {
-      resultLabel.textContent = 'Integrated hardware and device software';
+      resultLabel.textContent = matches.length ? 'Integrated hardware and device software' :
+        'No integrations currently meet the verification and validation requirements. Search the catalog for candidates.';
     }
     more.hidden = matches.length <= visible;
     if (!more.hidden) more.textContent = 'Show more (' + (matches.length - visible) + ' remaining)';
   }
 
   ['hardware', 'software'].forEach(function (kind) {
-    var targets = data[kind].filter(function (entry) { return entry.counts_toward_coverage; });
-    var count = targets.filter(function (entry) { return entry.integrated; }).length;
+    var entryKind = kind === 'hardware' ? 'Hardware' : 'Device software';
+    var count = entries.filter(function (entry) {
+      return entry.kind === entryKind && entry.counts_toward_coverage && entry.integrated;
+    }).length;
     document.getElementById('integration-' + kind + '-number').textContent = count;
 
   });
