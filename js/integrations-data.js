@@ -1,6 +1,7 @@
 window.JOSHUA_INTEGRATIONS = {
   "snapshot_date": "2026-11-18",
   "joshua_revision": "88f8ac6e9a715a6f4c94fcefa3a17ceda2b3dc14",
+  "qualification_policy_version": 0,
   "hardware": [
     {
       "id": "ati-axia130-m125",
@@ -1225,8 +1226,8 @@ window.JOSHUA_INTEGRATIONS = {
         "ESP32-DevKitC V4"
       ],
       "catalog_id": "espressif-esp32-devkitc",
-      "integrated": true,
-      "status": "integrated",
+      "integrated": false,
+      "status": "candidate",
       "counts_toward_coverage": true,
       "implementation_url": "https://github.com/joshuarobotics/Joshua/blob/88f8ac6e9a715a6f4c94fcefa3a17ceda2b3dc14/docs/hardware_catalog/espressif-esp32-devkitc.json",
       "capabilities": [
@@ -2790,8 +2791,8 @@ window.JOSHUA_INTEGRATIONS = {
       "source_url": "https://www.pjrc.com/teensy/",
       "aliases": [],
       "catalog_id": "pjrc-teensy-41",
-      "integrated": true,
-      "status": "integrated",
+      "integrated": false,
+      "status": "candidate",
       "counts_toward_coverage": true,
       "implementation_url": "https://github.com/joshuarobotics/Joshua/blob/88f8ac6e9a715a6f4c94fcefa3a17ceda2b3dc14/docs/hardware_catalog/pjrc-teensy-41.json",
       "capabilities": [
@@ -4292,8 +4293,8 @@ window.JOSHUA_INTEGRATIONS = {
         "Sunplus SPCA2281"
       ],
       "catalog_id": "sunplus-spca2281-xwf-1080p",
-      "integrated": true,
-      "status": "integrated",
+      "integrated": false,
+      "status": "candidate",
       "counts_toward_coverage": true,
       "implementation_url": "https://github.com/joshuarobotics/Joshua/blob/88f8ac6e9a715a6f4c94fcefa3a17ceda2b3dc14/docs/hardware_catalog/sunplus-spca2281-xwf-1080p.json",
       "capabilities": [
@@ -4308,8 +4309,8 @@ window.JOSHUA_INTEGRATIONS = {
       "source_url": "https://www.ti.com/tool/LP-AM243",
       "aliases": [],
       "catalog_id": "ti-lp-am243",
-      "integrated": true,
-      "status": "integrated",
+      "integrated": false,
+      "status": "candidate",
       "counts_toward_coverage": true,
       "implementation_url": "https://github.com/joshuarobotics/Joshua/blob/88f8ac6e9a715a6f4c94fcefa3a17ceda2b3dc14/docs/hardware_catalog/ti-lp-am243.json",
       "capabilities": [
@@ -5539,8 +5540,8 @@ window.JOSHUA_INTEGRATIONS = {
       "aliases": [],
       "joshua_source": "tools/pybricks/pybricks_driver.py",
       "description": "Bench control tool",
-      "integrated": true,
-      "status": "integrated",
+      "integrated": false,
+      "status": "candidate",
       "counts_toward_coverage": true,
       "implementation_url": "https://github.com/joshuarobotics/Joshua/blob/88f8ac6e9a715a6f4c94fcefa3a17ceda2b3dc14/tools/pybricks/pybricks_driver.py"
     },
@@ -5657,8 +5658,8 @@ window.JOSHUA_INTEGRATIONS = {
       "aliases": [],
       "joshua_source": "robot/comm/ethercat/soem_ethercat_backend.cc",
       "description": "Host EtherCAT communication",
-      "integrated": true,
-      "status": "integrated",
+      "integrated": false,
+      "status": "candidate",
       "counts_toward_coverage": true,
       "implementation_url": "https://github.com/joshuarobotics/Joshua/blob/88f8ac6e9a715a6f4c94fcefa3a17ceda2b3dc14/robot/comm/ethercat/soem_ethercat_backend.cc"
     },
@@ -5671,8 +5672,8 @@ window.JOSHUA_INTEGRATIONS = {
       "aliases": [],
       "joshua_source": "firmware/am243/joshua_dual_transport/scripts/build_soes.sh",
       "description": "Firmware EtherCAT communication",
-      "integrated": true,
-      "status": "integrated",
+      "integrated": false,
+      "status": "candidate",
       "counts_toward_coverage": true,
       "implementation_url": "https://github.com/joshuarobotics/Joshua/blob/88f8ac6e9a715a6f4c94fcefa3a17ceda2b3dc14/firmware/am243/joshua_dual_transport/scripts/build_soes.sh"
     },
@@ -5724,8 +5725,8 @@ window.JOSHUA_INTEGRATIONS = {
       "aliases": [],
       "joshua_source": "robot/perception/audio/alsa_audio.cc",
       "description": "Audio capture",
-      "integrated": true,
-      "status": "integrated",
+      "integrated": false,
+      "status": "candidate",
       "counts_toward_coverage": true,
       "implementation_url": "https://github.com/joshuarobotics/Joshua/blob/88f8ac6e9a715a6f4c94fcefa3a17ceda2b3dc14/robot/perception/audio/alsa_audio.cc"
     },
@@ -5738,8 +5739,8 @@ window.JOSHUA_INTEGRATIONS = {
       "aliases": [],
       "joshua_source": "robot/perception/camera/cv_camera.cc",
       "description": "Video capture",
-      "integrated": true,
-      "status": "integrated",
+      "integrated": false,
+      "status": "candidate",
       "counts_toward_coverage": true,
       "implementation_url": "https://github.com/joshuarobotics/Joshua/blob/88f8ac6e9a715a6f4c94fcefa3a17ceda2b3dc14/robot/perception/camera/cv_camera.cc"
     },

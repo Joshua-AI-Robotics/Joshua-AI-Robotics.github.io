@@ -10,13 +10,15 @@ Full documentation lives on GitHub: [Joshua guide and quick start](https://githu
 
 ## Integration catalog
 
-The catalog appears at the bottom of Project, below the GitHub links. A divider and “Joshua in Numbers” introduction explain the counts. `index.html#project`
+The catalog appears at the bottom of Project, below the introduction. “Integrated Hardware & Software” shows the two qualified integration counts. `index.html#project`
 opens the full overview; `index.html#integrations` jumps to its catalog section.
 
 [AGENTS.md](AGENTS.md) owns the device-addition rule, hardware/software scope,
 source mappings, generation, verification and automatic refresh workflow.
-Joshua's single-file device catalog supplies hardware status; the website never
-maintains a second set of test results or manually edited counts.
+Joshua's hardware and nested device-software records supply authoritative status.
+Integrated requires verified and validated evidence under Joshua for the recorded
+reviewed scope; historical implementation-only records remain candidates. The
+website never maintains a second set of test results or manually edited counts.
 
 The Pages workflow rebuilds from Joshua `develop` on site pushes, manual dispatch
 and a six-hour schedule once configured. See the activation requirements in

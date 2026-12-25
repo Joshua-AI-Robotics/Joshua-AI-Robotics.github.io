@@ -8,10 +8,21 @@
   var list = document.getElementById('integration-list');
   var more = document.getElementById('integration-more');
   var resultLabel = document.getElementById('integration-result-label');
+  var qualifiedSnapshot = data.qualification_policy_version === 2;
+  // A cached legacy data file must never reintroduce implementation-only positives.
+  function entryForDisplay(entry, kind) {
+    var integrated = qualifiedSnapshot &&
+      entry.integrated === true && entry.status === 'integrated';
+    return Object.assign({}, entry, {
+      kind: kind,
+      integrated: integrated,
+      status: !integrated && entry.status === 'integrated' ? 'candidate' : entry.status
+    });
+  }
   var entries = data.hardware.map(function (entry) {
-    return Object.assign({}, entry, { kind: 'Hardware' });
+    return entryForDisplay(entry, 'Hardware');
   }).concat(data.software.map(function (entry) {
-    return Object.assign({}, entry, { kind: 'Device software' });
+    return entryForDisplay(entry, 'Device software');
   }));
   var labels = {
     integrated: 'Integrated', candidate: 'Candidate', unsupported: 'Unsupported', retired: 'Retired'
@@ -44,7 +55,8 @@
       link.rel = 'noopener noreferrer';
       var note = document.createElement('p');
       note.textContent = entry.kind + ' · ' + entry.vendor +
-        (entry.description ? ' · ' + entry.description : '');
+        (entry.description ? ' · ' + entry.description : '') +
+        (entry.qualification_basis ? ' · ' + entry.qualification_basis : '');
       identity.append(link, note);
       var status = document.createElement('span');
       status.className = 'integration-status';
@@ -58,16 +70,21 @@
         matches.length + (matches.length === 1 ? ' result' : ' results') :
         'No matching targets. Try another device, driver, vendor, or status.';
     } else {
-      resultLabel.textContent = 'Integrated hardware and device software';
+      resultLabel.textContent = !qualifiedSnapshot ?
+        'Integrated counts are pending the catalog update. Search the existing catalog below.' :
+        matches.length ? 'Integrated hardware and device software' :
+        'No integrations currently meet the implementation, validation and review requirements. Search the catalog for candidates.';
     }
     more.hidden = matches.length <= visible;
     if (!more.hidden) more.textContent = 'Show more (' + (matches.length - visible) + ' remaining)';
   }
 
   ['hardware', 'software'].forEach(function (kind) {
-    var targets = data[kind].filter(function (entry) { return entry.counts_toward_coverage; });
-    var count = targets.filter(function (entry) { return entry.integrated; }).length;
-    document.getElementById('integration-' + kind + '-number').textContent = count;
+    var entryKind = kind === 'hardware' ? 'Hardware' : 'Device software';
+    var count = entries.filter(function (entry) {
+      return entry.kind === entryKind && entry.counts_toward_coverage && entry.integrated;
+    }).length;
+    document.getElementById('integration-' + kind + '-number').textContent = qualifiedSnapshot ? count : '—';
 
   });
   input.addEventListener('input', function () { visible = 10; results(); });
