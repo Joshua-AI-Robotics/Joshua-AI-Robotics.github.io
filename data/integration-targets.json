@@ -2911,7 +2911,7 @@
       "name": "SPCA2281 / XWF-1080P",
       "vendor": "Sunplus",
       "category": "Cameras",
-      "source_url": "https://github.com/Joshua-AI-Robotics/Joshua/tree/a5bcf7ac853a016cec853657477b4c0347bab8f5/docs/hardware_catalog",
+      "source_url": "https://github.com/joshuarobotics/Joshua/tree/a5bcf7ac853a016cec853657477b4c0347bab8f5/docs/hardware_catalog",
       "aliases": [],
       "catalog_id": "sunplus-spca2281-xwf-1080p"
     },

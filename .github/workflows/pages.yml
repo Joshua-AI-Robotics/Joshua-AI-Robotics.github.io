@@ -46,7 +46,7 @@ jobs:
           PYCODE
       - uses: actions/checkout@v6
         with:
-          repository: Joshua-AI-Robotics/Joshua
+          repository: joshuarobotics/Joshua
           ref: ${{ steps.joshua-source.outputs.revision }}
           path: .joshua-source
           persist-credentials: false

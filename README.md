@@ -1,12 +1,12 @@
 # Joshua Robotics Website
 
-One-page site for [joshua-ai-robotics.org](https://joshua-ai-robotics.org) with a framework introduction followed by GitHub links and a searchable hardware/device-software catalog for [Joshua](https://github.com/Joshua-AI-Robotics/Joshua).
+One-page site for [joshuarobotics.com](https://joshuarobotics.com) with a framework introduction followed by GitHub links and a searchable hardware/device-software catalog for [Joshua](https://github.com/joshuarobotics/Joshua).
 
 The name JOSHUA originally stood for **Joint Open-Source Hub for Universal Automation**.
 
 The **About Us** tab contains the introduction and **Our Partners** section configured in [site-content.js](js/site-content.js).
 
-Full documentation lives on GitHub: [Joshua guide and quick start](https://github.com/Joshua-AI-Robotics/Joshua/blob/develop/AGENTS.md#quick-start).
+Full documentation lives on GitHub: [Joshua guide and quick start](https://github.com/joshuarobotics/Joshua/blob/develop/AGENTS.md#quick-start).
 
 ## Integration catalog
 
@@ -24,5 +24,5 @@ and a six-hour schedule once configured. See the activation requirements in
 
 ## Custom domain
 
-The domain is configured via the `CNAME` file (`joshua-ai-robotics.org`).
+The public domain is configured in GitHub Pages settings for the Actions deployment. The legacy `joshua-ai-robotics.org` domain redirects to `joshuarobotics.com`; domain and DNS changes are separate from website design updates.
 

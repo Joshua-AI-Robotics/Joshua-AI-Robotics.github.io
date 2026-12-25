@@ -113,7 +113,9 @@ class CatalogGenerationTest(unittest.TestCase):
         self.assertEqual(board["status"], "integrated")
         self.assertTrue(board["counts_toward_coverage"])
         self.assertIn("Original board", board["aliases"])
-        self.assertIn(result["joshua_revision"], board["implementation_url"])
+        repository = "https://github.com/joshuarobotics/Joshua/blob/" + result["joshua_revision"] + "/"
+        self.assertEqual(board["implementation_url"], repository + "docs/hardware_catalog/vendor-board.json")
+        self.assertEqual(result["software"][0]["implementation_url"], repository + "robot/capture.cc")
         self.device["integration"]["status"] = "retired"
         self.write_device(self.device)
         self.assertEqual(self.build(), result)

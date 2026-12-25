@@ -48,6 +48,7 @@
       identity.append(link, note);
       var status = document.createElement('span');
       status.className = 'integration-status';
+      status.dataset.status = entry.status;
       status.textContent = labels[entry.status];
       row.append(identity, status);
       list.append(row);
@@ -73,7 +74,7 @@
   });
   input.addEventListener('input', function () { visible = 10; results(); });
   more.addEventListener('click', function () { visible += 10; results(); });
-  var base = 'https://github.com/Joshua-AI-Robotics/Joshua/tree/' + data.joshua_revision + '/';
+  var base = 'https://github.com/joshuarobotics/Joshua/tree/' + data.joshua_revision + '/';
   var snapshot = document.getElementById('integration-snapshot');
   snapshot.append('Discovery snapshot: ' + data.snapshot_date + '. Joshua directories: ');
   ['docs/hardware_catalog/', 'robot/', 'firmware/', 'tools/'].forEach(function (directory, index) {

@@ -77,7 +77,7 @@ def build(root, revision):
                     "name": device["model"],
                     "vendor": device["manufacturer"],
                     "category": categories[device["kind"]],
-                    "source_url": "https://github.com/Joshua-AI-Robotics/Joshua/blob/"
+                    "source_url": "https://github.com/joshuarobotics/Joshua/blob/"
                     + revision
                     + "/"
                     + catalog_directory
@@ -91,7 +91,7 @@ def build(root, revision):
         "snapshot_date": targets["snapshot_date"],
         "joshua_revision": revision,
     }
-    repository = "https://github.com/Joshua-AI-Robotics/Joshua/blob/" + revision + "/"
+    repository = "https://github.com/joshuarobotics/Joshua/blob/" + revision + "/"
     for kind in ("hardware", "software"):
         entries = []
         identities = set()

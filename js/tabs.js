@@ -20,9 +20,14 @@
     }
   }
 
+  function activateFromControl(button) {
+    activate(button.dataset.tab);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
   buttons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      activate(btn.dataset.tab);
+      activateFromControl(btn);
     });
     btn.addEventListener('keydown', function (event) {
       var keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
@@ -31,7 +36,7 @@
       var index = Array.prototype.indexOf.call(buttons, btn);
       var next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 :
         (index + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
-      activate(buttons[next].dataset.tab);
+      activateFromControl(buttons[next]);
       buttons[next].focus();
     });
   });
@@ -42,6 +47,7 @@
     if (!Array.prototype.some.call(buttons, function (btn) { return btn.dataset.tab === name; })) name = 'project';
     activate(name, fragment === 'integrations' ? fragment : name);
     if (fragment === 'integrations') document.getElementById('integrations').scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   window.addEventListener('hashchange', tabFromHash);
