@@ -710,12 +710,15 @@ body.landing .nav-github:hover { background: none; color: var(--accent); }
 .landing-hero h1, .about-header h1 {
   color: var(--ink);
   margin: .8rem 0 1.25rem;
-  font-size: clamp(3rem, 8.6vw, 8rem);
+  font-size: clamp(3rem, 7.7vw, 7rem);
   font-weight: 680;
   line-height: .94;
   letter-spacing: -.075em;
 }
 .landing-hero h1 em { font-style: normal; color: var(--accent); }
+.hero-tagline { color: var(--ink); font-weight: 540; font-size: clamp(1.3rem, 2.6vw, 2rem); letter-spacing: -.035em; line-height: 1.3; margin-bottom: .65rem; }
+.hero-tagline strong { color: var(--accent); font-weight: 680; }
+.signal-step { color: var(--ink); font-weight: 650; letter-spacing: -.025em; font-size: clamp(1rem, 1.7vw, 1.45rem); line-height: 1.25; margin-bottom: .45rem; }
 body.landing .lead {
   font-size: clamp(1.05rem, 1.9vw, 1.44rem);
   line-height: 1.6;
@@ -758,11 +761,11 @@ body.landing .lead.lead-follow { color: var(--ink-secondary); font-size: 1rem; m
 .signal-core { padding: .9rem 1.1rem; background: linear-gradient(110deg,#172c46,#142337); border: 1px solid #496b91; box-shadow: 0 0 35px #0b79b924; }
 .signal-brand { display: flex; align-items: center; gap: .3rem; }
 .signal-brand img { flex: 0 0 auto; object-fit: contain; margin-left: -5px; }
-.signal-brand strong { color: var(--ink); font-size: clamp(1.4rem, 2.5vw, 2rem); letter-spacing: -.045em; font-weight: 700; }
+.signal-brand .signal-step { margin: 0; }
 .signal-core p { margin-top: .1rem; }
 .signal-line { display: flex; justify-content: center; align-items: center; height: 1px; background: #5782ad; color: var(--accent); }
 .signal-line span { background: #14202d; font-family: var(--font-mono); font-size: 1.5rem; line-height: 1; padding-inline: .2rem; }
-.signal-hardware { padding-left: .4rem; }
+.signal-hardware { padding-right: .4rem; }
 .signal-device { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; border-bottom: 1px solid #3b4655; padding: .45rem 0; }
 .signal-device span { font-weight: 600; font-size: .9rem; color: var(--ink); }
 .signal-device small { font-family: var(--font-mono); font-size: .7rem; text-align: right; color: var(--ink-secondary); overflow-wrap: anywhere; }
@@ -834,7 +837,7 @@ body.landing .landing-footer a:hover { color: var(--ink); }
   .signal-stage { width: 100%; }
   .signal-line { height: 25px; width: 1px; justify-self: center; }
   .signal-line span { transform: rotate(90deg); }
-  .signal-hardware { padding-left: 0; }
+  .signal-hardware { padding-right: 0; }
   .signal-core { padding: .75rem 1rem; }
   .signal-brand img { width: 45px; height: 45px; }
   .signal-device { padding: .4rem 0; }
@@ -848,7 +851,8 @@ body.landing .landing-footer a:hover { color: var(--ink); }
   .tabs { grid-row: 2; grid-column: 1 / -1; gap: 1.5rem; }
   .tab-btn { min-height: 34px; }
   .landing-hero { padding-top: 2.6rem; }
-  .landing-hero h1 { font-size: clamp(3.4rem, 10.7vw, 5.1rem); }
+  .landing-hero h1 { font-size: clamp(3rem, 9.8vw, 5.1rem); }
+  .hero-break { display: none; }
   .intent-flow { margin-top: 1.8rem; }
   .integration-catalog { scroll-margin-top: 7.5rem; }
 }
