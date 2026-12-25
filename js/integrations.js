@@ -68,9 +68,7 @@
     var targets = data[kind].filter(function (entry) { return entry.counts_toward_coverage; });
     var count = targets.filter(function (entry) { return entry.integrated; }).length;
     document.getElementById('integration-' + kind + '-number').textContent = count;
-    document.getElementById('integration-' + kind + '-coverage').textContent =
-      'of ' + targets.length + ' discovered targets · ' +
-      (100 * count / targets.length).toFixed(1) + '% of this snapshot';
+
   });
   input.addEventListener('input', function () { visible = 10; results(); });
   more.addEventListener('click', function () { visible += 10; results(); });

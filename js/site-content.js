@@ -8,7 +8,7 @@ window.JOSHUA_SITE = {
       'We connect researchers, engineers, and partner labs who want robotics software that is modular, reproducible, and practical on real hardware.',
     introFollowHtml:
       'We are based in the San Francisco Bay Area and work with collaborators locally and around the world.',
-    affiliationsNote: 'We collaborate with research institutions and industry partners to advance open-source robotics.',
+    affiliationsNote: 'We collaborate with research institutions and industry partners to advance practical robotics.',
   },
 
   /**

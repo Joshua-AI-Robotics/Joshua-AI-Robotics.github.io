@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Joshua Robotics — Open-source infrastructure for building robots</title>
-  <meta name="description" content="Connect sensors, actuators, and AI policies through reusable ROS 2 interfaces, so you can change hardware without rewriting the application.">
+  <title>Joshua Robotics — Make intelligence move</title>
+  <meta name="description" content="Modular ROS 2 interfaces connecting AI applications to sensors and actuators.">
   <link rel="canonical" href="https://joshuarobotics.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Joshua Robotics">
-  <meta property="og:title" content="Joshua Robotics — Open-source infrastructure for building robots">
-  <meta property="og:description" content="Connect sensors, actuators, and AI policies through reusable ROS 2 interfaces, so you can change hardware without rewriting the application.">
+  <meta property="og:title" content="Joshua Robotics — Make intelligence move">
+  <meta property="og:description" content="Modular ROS 2 interfaces connecting AI applications to sensors and actuators.">
   <meta property="og:url" content="https://joshuarobotics.com/">
   <meta property="og:image" content="https://joshuarobotics.com/assets/images/logo.png">
   <meta property="og:image:type" content="image/png">
@@ -17,8 +17,8 @@
   <meta property="og:image:height" content="1254">
   <meta property="og:image:alt" content="Joshua's blue geometric logo.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Joshua Robotics — Open-source infrastructure for building robots">
-  <meta name="twitter:description" content="Connect sensors, actuators, and AI policies through reusable ROS 2 interfaces, so you can change hardware without rewriting the application.">
+  <meta name="twitter:title" content="Joshua Robotics — Make intelligence move">
+  <meta name="twitter:description" content="Modular ROS 2 interfaces connecting AI applications to sensors and actuators.">
   <meta name="twitter:image" content="https://joshuarobotics.com/assets/images/logo.png">
   <meta name="twitter:image:alt" content="Joshua's blue geometric logo.">
   <link rel="stylesheet" href="css/style.css">
@@ -47,72 +47,59 @@
   <section class="tab-panel active" role="tabpanel" id="panel-project" aria-labelledby="tab-project">
     <header class="landing-hero">
       <div class="hero-intro">
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Open source · ROS 2</p>
-        <h1>Open-source infrastructure for building robots.</h1>
-        <p class="lead">Connect sensors, actuators, and AI policies through reusable ROS 2 interfaces, so you can change hardware without rewriting the application.</p>
-        <p class="lead lead-follow">Define your robot’s devices and pipelines in a single configuration. Explore the catalog to see what is integrated, what has been tested, and under which conditions.</p>
-        <div class="cta-block">
-          <div class="cta-actions">
-            <a href="https://github.com/joshuarobotics/Joshua" class="btn btn-primary btn-cta-main" target="_blank" rel="noopener noreferrer">
-              <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-              Get started on GitHub
-            </a>
-            <a href="https://github.com/joshuarobotics/Joshua/blob/develop/AGENTS.md#quick-start" class="btn btn-cta-secondary" target="_blank" rel="noopener noreferrer">Documentation <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="cta-links">
-            <a href="https://github.com/joshuarobotics" target="_blank" rel="noopener noreferrer">GitHub organization <span aria-hidden="true">↗</span></a>
-            <a href="#integrations">Explore catalog <span aria-hidden="true">↓</span></a>
-          </div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> AI × Physical world</p>
+        <h1>Make intelligence <em>move.</em></h1>
+        <p class="lead">Modular ROS 2 interfaces bridge AI applications and real hardware. Change the robot, not the application.</p>
+      </div>
+
+      <div class="cta-block">
+        <a href="https://github.com/joshuarobotics/Joshua" class="build-link" target="_blank" rel="noopener noreferrer">Start building <span aria-hidden="true">↗</span></a>
+        <div class="cta-links">
+          <a href="https://github.com/joshuarobotics/Joshua/blob/develop/AGENTS.md#quick-start" target="_blank" rel="noopener noreferrer">Documentation <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/joshuarobotics" target="_blank" rel="noopener noreferrer">Organization <span aria-hidden="true">↗</span></a>
+          <a href="#integrations">Explore catalog <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <figure class="architecture-card" aria-labelledby="architecture-caption">
-        <figcaption id="architecture-caption" class="architecture-caption">A modular robot stack <span>Conceptual overview</span></figcaption>
-        <div class="architecture-flow">
-          <div class="architecture-config">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
-            <span>One robot configuration</span>
+
+      <figure class="intent-flow" aria-labelledby="intent-caption">
+        <figcaption id="intent-caption"><span>From intelligence to hardware</span><span>Illustrative concept · not a live robot</span></figcaption>
+        <div class="signal-path">
+          <div class="signal-stage signal-intent">
+            <span class="signal-index">01 / AI APPLICATION</span>
+            <div class="intent-text"><span aria-hidden="true">›</span> Observe &amp; act.</div>
+            <p>Example application intent</p>
           </div>
-          <div class="architecture-stem" aria-hidden="true"></div>
-          <div class="architecture-core">
-            <img src="assets/images/logo.png" alt="" width="54" height="54">
-            <div><strong>Joshua</strong><span>Reusable ROS 2 interfaces</span></div>
+          <div class="signal-line" aria-hidden="true"><span>↔</span></div>
+          <div class="signal-stage signal-core">
+            <span class="signal-index">02 / ABSTRACTION</span>
+            <div class="signal-brand"><img src="assets/images/logo.png" alt="" width="54" height="54"><strong>Joshua</strong></div>
+            <p>Reusable ROS 2 interfaces</p>
           </div>
-          <div class="architecture-branches" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="architecture-devices">
-            <div class="architecture-device">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4 4a11.3 11.3 0 0 0 0 16M20 4a11.3 11.3 0 0 1 0 16"/></svg>
-              <span>Sensors</span>
-            </div>
-            <div class="architecture-device">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M7 21v-5l6-4 3-7M13 12l4 4M16 5l4 2M16 5l-3-2"/><circle cx="13" cy="12" r="2" fill="currentColor" stroke="none"/></svg>
-              <span>Actuators</span>
-            </div>
-            <div class="architecture-device">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/><path d="m10 9-2 3 2 3m4-6 2 3-2 3"/></svg>
-              <span>AI policies</span>
-            </div>
+          <div class="signal-line" aria-hidden="true"><span>↔</span></div>
+          <div class="signal-stage signal-hardware">
+            <span class="signal-index">03 / PHYSICAL WORLD</span>
+            <div class="signal-device"><span>Vision</span><small>SPCA2281 camera</small></div>
+            <div class="signal-device"><span>Audio</span><small>ALSA capture</small></div>
+            <div class="signal-device"><span>Motion</span><small>Actuator interface</small></div>
           </div>
         </div>
-        <p class="architecture-footnote">Device integration separated from application logic.</p>
+        <p class="signal-note">Application logic and device integration remain separate. Supported models and implementation records are in the catalog.</p>
       </figure>
     </header>
 
     <section class="content-section integration-catalog" id="integrations" aria-labelledby="integration-heading">
       <header class="integration-intro">
-        <p class="eyebrow">Integration catalog</p>
         <h2 class="integration-heading" id="integration-heading">Joshua in Numbers</h2>
-        <p>Hardware models and device software integrated into Joshua. Search below to explore integrations, candidates, and their supporting records.</p>
+        <p>Integrated hardware models and device software. Explore their implementation records below.</p>
       </header>
       <div class="integration-counts">
         <div class="integration-total" aria-labelledby="integration-hardware-label">
           <output class="integration-number" id="integration-hardware-number" aria-live="polite">—</output>
-          <p class="integration-label" id="integration-hardware-label">Hardware Integrated</p>
-          <p class="integration-coverage" id="integration-hardware-coverage"></p>
+          <p class="integration-label" id="integration-hardware-label">Integrated hardware</p>
         </div>
         <div class="integration-total" aria-labelledby="integration-software-label">
           <output class="integration-number" id="integration-software-number" aria-live="polite">—</output>
-          <p class="integration-label" id="integration-software-label">Device Software Integrated</p>
-          <p class="integration-coverage" id="integration-software-coverage"></p>
+          <p class="integration-label" id="integration-software-label">Integrated device software</p>
         </div>
       </div>
       <div class="integration-search">

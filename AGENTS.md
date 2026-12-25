@@ -1,6 +1,6 @@
 # Joshua public website
 
-Preserve the existing white layout, typography and About Us content.
+Preserve the AI-to-hardware visual direction, Joshua logo and About Us content.
 Start Project with its introduction. Keep the integration catalog
 last within Project, after the GitHub links. Introduce its counts
 with a divider, the visible “Joshua in Numbers” heading and a short explanation
@@ -51,7 +51,7 @@ python3 -m unittest discover -s scripts -p '*_test.py'
 ```
 
 `js/integrations-data.js` is generated. Never hand-edit its entries, counts or
-statuses. The frontend derives both counts and percentages from that snapshot.
+statuses. The frontend derives integrated counts from that snapshot; percentages and denominators are not shown in the UI.
 Directory and record links stay pinned to its Joshua commit even though commit
 hashes are not displayed in the UI. Catalog parsing here validates the consumed
 metadata; Joshua's own catalog checks remain the validation authority.
