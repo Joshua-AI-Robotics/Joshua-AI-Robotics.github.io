@@ -8,9 +8,10 @@
   var list = document.getElementById('integration-list');
   var more = document.getElementById('integration-more');
   var resultLabel = document.getElementById('integration-result-label');
+  var qualifiedSnapshot = data.qualification_policy_version === 2;
   // A cached legacy data file must never reintroduce implementation-only positives.
   function entryForDisplay(entry, kind) {
-    var integrated = data.qualification_policy_version === 2 &&
+    var integrated = qualifiedSnapshot &&
       entry.integrated === true && entry.status === 'integrated';
     return Object.assign({}, entry, {
       kind: kind,
@@ -69,7 +70,9 @@
         matches.length + (matches.length === 1 ? ' result' : ' results') :
         'No matching targets. Try another device, driver, vendor, or status.';
     } else {
-      resultLabel.textContent = matches.length ? 'Integrated hardware and device software' :
+      resultLabel.textContent = !qualifiedSnapshot ?
+        'Integrated counts are pending the catalog update. Search the existing catalog below.' :
+        matches.length ? 'Integrated hardware and device software' :
         'No integrations currently meet the implementation, validation and review requirements. Search the catalog for candidates.';
     }
     more.hidden = matches.length <= visible;
@@ -81,7 +84,7 @@
     var count = entries.filter(function (entry) {
       return entry.kind === entryKind && entry.counts_toward_coverage && entry.integrated;
     }).length;
-    document.getElementById('integration-' + kind + '-number').textContent = count;
+    document.getElementById('integration-' + kind + '-number').textContent = qualifiedSnapshot ? count : '—';
 
   });
   input.addEventListener('input', function () { visible = 10; results(); });

@@ -37,7 +37,7 @@ in `docs/hardware_catalog/software/<id>.json` own software qualification. The
 website merges matching legacy IDs and imports new records. Legacy
 `joshua_source` mappings preserve candidate links, never positive status. Missing
 qualification policy markers fail closed to Candidate for implementation-only
-records. Do not guess integrations from arbitrary dependency names. Simulators, learning/AI frameworks,
+records. Until the qualification-policy snapshot is available, display pending counts, not zero. Do not guess integrations from arbitrary dependency names. Simulators, learning/AI frameworks,
 planners and general data/debugging tools are outside this metric. Pybricks is a
 bench-control tool; SOES is an opt-in firmware path.
 
