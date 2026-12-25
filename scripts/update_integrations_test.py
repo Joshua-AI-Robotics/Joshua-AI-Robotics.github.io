@@ -256,6 +256,58 @@ class CatalogGenerationTest(unittest.TestCase):
         record["kind"] = "software"
         self.assertFalse(generator.qualified(record, set()))
 
+    def test_software_owner_attestation_exact_scope_and_conflict(self):
+        self.enable_policy()
+        for ident, caps in generator.LEGACY_SOFTWARE_SCOPE.items():
+            with self.subTest(ident=ident):
+                record = self.software_record(ident)
+                record["capabilities"] = caps
+                record["integration"].update(
+                    status="integrated",
+                    legacy_attestation=dict(
+                        generator.LEGACY_SOFTWARE_ATTESTATION, capabilities=caps
+                    ),
+                )
+                self.assertTrue(generator.qualified(record, set()))
+                self.write_software(record)
+                invalid = copy.deepcopy(record)
+                invalid["id"] = "new-software"
+                self.assertFalse(generator.qualified(invalid, set()))
+                invalid = copy.deepcopy(record)
+                invalid["integration"]["legacy_attestation"]["reference"] = (
+                    generator.LEGACY_ATTESTATION["reference"]
+                )
+                self.assertFalse(generator.qualified(invalid, set()))
+                invalid = copy.deepcopy(record)
+                invalid["integration"]["legacy_attestation"]["capabilities"] = [
+                    "unrelated"
+                ]
+                self.assertFalse(generator.qualified(invalid, set()))
+                invalid = copy.deepcopy(record)
+                invalid["integration"]["implemented"] = False
+                self.assertFalse(generator.qualified(invalid, set()))
+                for status in ("limited", "unsupported", "regression"):
+                    contradictory = copy.deepcopy(record)
+                    contradictory["support_history"] = [
+                        {
+                            "id": "unresolved-negative",
+                            "status": status,
+                            "capabilities": caps,
+                        }
+                    ]
+                    self.assertFalse(generator.qualified(contradictory, set()))
+        self.commit()
+        result = self.build()
+        qualified = [entry for entry in result["software"] if entry["integrated"]]
+        self.assertEqual(len(qualified), 5)
+        self.assertTrue(
+            all(
+                entry["qualification_basis"] == "owner-attested historical validation"
+                for entry in qualified
+            )
+        )
+        self.assertNotIn("hsmoon5458", json.dumps(result))
+
     def test_policy_imports_and_qualifies_only_authoritative_records(self):
         self.enable_policy()
         self.write_device(self.qualification_record(self.device))
