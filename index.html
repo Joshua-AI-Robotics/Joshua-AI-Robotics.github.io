@@ -3,35 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Joshua Robotics — Open-source infrastructure for building robots</title>
-  <meta name="description" content="Connect sensors, actuators, and AI policies through reusable ROS 2 interfaces, so you can change hardware without rewriting the application.">
-  <link rel="canonical" href="https://joshua-ai-robotics.org/">
+  <title>Joshua Robotics — The Nervous System for Robotics</title>
+  <meta name="description" content="Integrate and validate physical hardware through reusable robotics interfaces, then connect it to AI.">
+  <link rel="canonical" href="https://joshuarobotics.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Joshua Robotics">
-  <meta property="og:title" content="Joshua Robotics — Open-source infrastructure for building robots">
-  <meta property="og:description" content="Connect sensors, actuators, and AI policies through reusable ROS 2 interfaces, so you can change hardware without rewriting the application.">
-  <meta property="og:url" content="https://joshua-ai-robotics.org/">
-  <meta property="og:image" content="https://joshua-ai-robotics.org/assets/images/logo.png">
+  <meta property="og:title" content="Joshua Robotics — The Nervous System for Robotics">
+  <meta property="og:description" content="Integrate and validate physical hardware through reusable robotics interfaces, then connect it to AI.">
+  <meta property="og:url" content="https://joshuarobotics.com/">
+  <meta property="og:image" content="https://joshuarobotics.com/assets/images/logo.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1254">
   <meta property="og:image:height" content="1254">
   <meta property="og:image:alt" content="Joshua's blue geometric logo.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Joshua Robotics — Open-source infrastructure for building robots">
-  <meta name="twitter:description" content="Connect sensors, actuators, and AI policies through reusable ROS 2 interfaces, so you can change hardware without rewriting the application.">
-  <meta name="twitter:image" content="https://joshua-ai-robotics.org/assets/images/logo.png">
+  <meta name="twitter:title" content="Joshua Robotics — The Nervous System for Robotics">
+  <meta name="twitter:description" content="Integrate and validate physical hardware through reusable robotics interfaces, then connect it to AI.">
+  <meta name="twitter:image" content="https://joshuarobotics.com/assets/images/logo.png">
   <meta name="twitter:image:alt" content="Joshua's blue geometric logo.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="landing">
 
-<nav class="nav">
+<nav class="nav" aria-label="Main navigation">
   <div class="nav-inner">
     <a href="index.html" class="nav-brand">
-      <img src="assets/images/logo.png" alt="" width="32" height="32" style="border-radius:6px;">
-      Joshua Robotics
+      <img src="assets/images/logo.png" alt="" width="40" height="40">
+      <span>Joshua Robotics</span>
     </a>
-    <a href="https://github.com/Joshua-AI-Robotics/Joshua" class="nav-github" target="_blank" rel="noopener noreferrer">
+    <div class="tabs" role="tablist" aria-label="Site sections">
+      <button type="button" class="tab-btn active" role="tab" id="tab-project" aria-selected="true" aria-controls="panel-project" data-tab="project" tabindex="0">Project</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-about" aria-selected="false" aria-controls="panel-about" data-tab="about" tabindex="-1">About Us</button>
+    </div>
+    <a href="https://github.com/joshuarobotics/Joshua" class="nav-github" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       GitHub
     </a>
@@ -39,54 +43,75 @@
 </nav>
 
 <main class="landing-main">
-  <header class="landing-hero">
-    <h1>Joshua Robotics</h1>
-    <p class="landing-tagline">Open-source infrastructure for building robots</p>
-  </header>
-
-  <div class="tabs" role="tablist" aria-label="Site sections">
-    <button type="button" class="tab-btn active" role="tab" id="tab-project" aria-selected="true" aria-controls="panel-project" data-tab="project">Project</button>
-    <button type="button" class="tab-btn" role="tab" id="tab-about" aria-selected="false" aria-controls="panel-about" data-tab="about">About Us</button>
-  </div>
-
   <!-- Tab 1: Project -->
   <section class="tab-panel active" role="tabpanel" id="panel-project" aria-labelledby="tab-project">
-    <div class="prose">
-      <p class="lead">
-        Connect sensors, actuators, and AI policies through reusable ROS 2 interfaces, so you can change hardware without rewriting the application.
-      </p>
-      <p class="lead lead-follow">
-        Define your robot’s devices and pipelines in a single configuration. Explore the catalog to see what is integrated, what has been tested, and under which conditions.
-      </p>
-    </div>
-
-    <div class="cta-block">
-      <a href="https://github.com/Joshua-AI-Robotics/Joshua" class="btn btn-primary btn-cta-main" target="_blank" rel="noopener noreferrer">
-        <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        Get started on GitHub
-      </a>
-      <div class="cta-links">
-        <a href="https://github.com/Joshua-AI-Robotics/Joshua/blob/develop/AGENTS.md#quick-start" target="_blank" rel="noopener noreferrer">Documentation &amp; quick start</a>
-        <span class="cta-links-sep" aria-hidden="true">·</span>
-        <a href="https://github.com/Joshua-AI-Robotics" target="_blank" rel="noopener noreferrer">Organization</a>
+    <header class="landing-hero">
+      <div class="hero-intro">
+        <h1>Building robots takes<br class="hero-break"> more than <em>code.</em></h1>
+        <p class="hero-tagline"><strong>Joshua.</strong> The Nervous System for Robotics.</p>
+        <p class="lead">Integrate and validate physical hardware through reusable robotics interfaces, then connect it to AI.</p>
       </div>
-    </div>
+
+      <div class="cta-block">
+        <a href="https://github.com/joshuarobotics/Joshua" class="build-link" target="_blank" rel="noopener noreferrer">Start building <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <figure class="intent-flow" aria-label="Conceptual connections between sensors, actuators and boards through Joshua, with action and AI applications">
+        <div class="signal-path">
+          <ul class="signal-endpoints signal-inputs">
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3.5" y="8" width="25" height="18" rx="3"/><circle cx="16" cy="17" r="5"/><path d="M10 8l2-3h8l2 3"/></svg>
+              <span>Sensor</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="9" width="17" height="14" rx="3"/><path d="M22 13h5v6h-5M10 9V6h7v3M9 16h9M13.5 12v8"/></svg>
+              <span>Actuator</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="3"/><rect x="11" y="11" width="10" height="10" rx="1"/><path d="M8 9h2m12 0h2M8 23h2m12 0h2M14 2v3m4-3v3M14 27v3m4-3v3M2 14h3m-3 4h3m22-4h3m-3 4h3"/></svg>
+              <span>Board</span>
+            </li>
+          </ul>
+          <svg class="signal-traces signal-traces-left" viewBox="0 0 160 180" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 30 H38 Q64 30 76 53 L90 70 Q102 90 124 90 H160"/>
+            <path d="M0 90 H160"/>
+            <path d="M0 150 H38 Q64 150 76 127 L90 110 Q102 90 124 90 H160"/>
+            <circle cx="3" cy="30" r="2.8"/><circle cx="3" cy="90" r="2.8"/><circle cx="3" cy="150" r="2.8"/>
+          </svg>
+          <div class="signal-core"><img src="assets/images/logo.png" alt="" width="128" height="128"><span>Joshua</span></div>
+          <svg class="signal-traces signal-traces-right" viewBox="0 0 160 180" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 90 H36 Q60 90 76 58 L88 46 Q102 45 124 45 H160"/>
+            <path d="M0 90 H36 Q60 90 76 122 L88 134 Q102 135 124 135 H160"/>
+            <circle cx="157" cy="45" r="2.8"/><circle cx="157" cy="135" r="2.8"/>
+          </svg>
+          <ul class="signal-endpoints signal-outputs">
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 25h24M9 25v-6l8-5 4-8M17 14l5 5M21 6l5 3M21 6l-3-3"/><circle cx="17" cy="14" r="2.3"/></svg>
+              <span>Action</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" rx="4"/><path d="M12 3v4m8-4v4M12 25v4m8-4v4M3 12h4m-4 8h4m18-8h4m-4 8h4M16 11l1.5 3.5L21 16l-3.5 1.5L16 21l-1.5-3.5L11 16l3.5-1.5z"/></svg>
+              <span>AI</span>
+            </li>
+          </ul>
+        </div>
+      </figure>
+    </header>
 
     <section class="content-section integration-catalog" id="integrations" aria-labelledby="integration-heading">
-      <header class="integration-intro">
-        <h2 class="integration-heading" id="integration-heading">Joshua in Numbers</h2>
-        <p>Hardware models and device software integrated into Joshua. Search below to explore integrations, candidates, and their supporting records.</p>
-      </header>
-      <div class="integration-counts">
-        <div class="integration-total" aria-labelledby="integration-hardware-label">
-          <output class="integration-number" id="integration-hardware-number" aria-live="polite">—</output>
-          <p class="integration-label" id="integration-hardware-label">Hardware Integrated</p>
-          <p class="integration-coverage" id="integration-hardware-coverage"></p>
-        </div>
-        <div class="integration-total" aria-labelledby="integration-software-label">
-          <output class="integration-number" id="integration-software-number" aria-live="polite">—</output>
-          <p class="integration-label" id="integration-software-label">Device Software Integrated</p>
-          <p class="integration-coverage" id="integration-software-coverage"></p>
+      <div class="integration-summary">
+        <header class="integration-intro">
+          <h2 class="integration-heading" id="integration-heading">Integrated Hardware &amp; Software</h2>
+        </header>
+        <div class="integration-counts">
+          <div class="integration-total" aria-labelledby="integration-hardware-label">
+            <output class="integration-number" id="integration-hardware-number" aria-live="polite">—</output>
+            <p class="integration-label" id="integration-hardware-label">Hardware models<br>integrated</p>
+          </div>
+          <div class="integration-total" aria-labelledby="integration-software-label">
+            <output class="integration-number" id="integration-software-number" aria-live="polite">—</output>
+            <p class="integration-label" id="integration-software-label">Device software<br>integrations</p>
+          </div>
         </div>
       </div>
       <div class="integration-search">
@@ -101,7 +126,7 @@
       <details class="integration-method">
         <summary>About these numbers</summary>
         <div>
-          <p>Coverage uses dated vendor research plus current catalog additions, not a worldwide total. Generic families remain searchable without being counted again alongside exact models. Search includes candidates whose feasibility has not yet been assessed. The counts show implementations confirmed by the linked Joshua source; physical tests and attributed reviews are recorded separately in each device file.</p>
+          <p>Coverage uses dated vendor research plus current catalog additions, not a worldwide total. Generic families remain searchable without being counted again alongside exact models. Search includes candidates whose feasibility has not yet been assessed. Integrated means implemented, validated under Joshua, and reviewed. Existing hardware may have an owner-attested historical validation record; new integrations require documented tests and review. Candidates without qualifying evidence are not counted. Review each linked record for its specific validation scope and limitations.</p>
           <p>Device software includes drivers, SDKs, sensor capture, hardware control interfaces, and device communication. Pybricks is a bench-control tool; SOES is an opt-in firmware path.</p>
           <p id="integration-snapshot"></p>
           <p><a href="data/integration-targets.json">Named targets and primary sources</a></p>
@@ -113,6 +138,10 @@
 
   <!-- Tab 2: About Us (content from js/site-content.js) -->
   <section class="tab-panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden>
+    <header class="about-header">
+      <p class="eyebrow">Joshua Robotics</p>
+      <h1>About Us</h1>
+    </header>
     <p class="lead" id="about-intro"></p>
     <p class="lead lead-follow" id="about-intro-follow" hidden></p>
 
@@ -125,7 +154,7 @@
 
 <footer class="footer landing-footer">
   <div class="footer-inner">
-    <div class="footer-copy">&copy; 2025–2026 Project Joshua Contributors · <a href="https://github.com/Joshua-AI-Robotics/Joshua/blob/develop/LICENSE" target="_blank" rel="noopener noreferrer">Apache License 2.0</a></div>
+    <div class="footer-copy">&copy; 2025–2026 Project Joshua Contributors · <a href="https://github.com/joshuarobotics/Joshua/blob/develop/LICENSE" target="_blank" rel="noopener noreferrer">Apache License 2.0</a></div>
   </div>
 </footer>
 

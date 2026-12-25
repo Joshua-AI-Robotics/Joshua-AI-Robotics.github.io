@@ -110,10 +110,24 @@ class CatalogGenerationTest(unittest.TestCase):
         self.assertEqual(result, self.build())
         self.assertEqual(len(result["hardware"]), 1)
         board = result["hardware"][0]
-        self.assertEqual(board["status"], "integrated")
+        self.assertEqual(board["status"], "candidate")
+        self.assertFalse(board["integrated"])
+        self.assertFalse(result["software"][0]["integrated"])
+        self.assertEqual(result["qualification_policy_version"], 0)
         self.assertTrue(board["counts_toward_coverage"])
         self.assertIn("Original board", board["aliases"])
-        self.assertIn(result["joshua_revision"], board["implementation_url"])
+        repository = (
+            "https://github.com/joshuarobotics/Joshua/blob/"
+            + result["joshua_revision"]
+            + "/"
+        )
+        self.assertEqual(
+            board["implementation_url"],
+            repository + "docs/hardware_catalog/vendor-board.json",
+        )
+        self.assertEqual(
+            result["software"][0]["implementation_url"], repository + "robot/capture.cc"
+        )
         self.device["integration"]["status"] = "retired"
         self.write_device(self.device)
         self.assertEqual(self.build(), result)
@@ -127,11 +141,200 @@ class CatalogGenerationTest(unittest.TestCase):
         result = self.build()
         camera = next(e for e in result["hardware"] if e["id"] == "new-camera")
         self.assertEqual(camera["category"], "Cameras")
-        self.assertTrue(camera["integrated"])
+        self.assertFalse(camera["integrated"])
         self.assertTrue(camera["counts_toward_coverage"])
         self.assertEqual(
             (self.site / "data/integration-targets.json").read_bytes(), original
         )
+
+    def enable_policy(self):
+        self.write(
+            "docs/hardware_catalog/qualification/policy.json",
+            json.dumps(generator.QUALIFICATION_POLICY),
+        )
+        self.device["integration"].update(status="candidate", implemented=True)
+        self.write_device(self.device)
+
+    def qualification_record(self, record):
+        # Entirely synthetic acceptance fixture, not a real qualification.
+        from hashlib import sha256
+
+        record = copy.deepcopy(record)
+        record["integration"].update(status="integrated", implemented=True)
+        record["validation_history"] = [
+            {
+                "id": "fixture-run",
+                "validation_context": (
+                    "joshua_software"
+                    if record["kind"] == "software"
+                    else "joshua_hardware"
+                ),
+                "provenance": "complete",
+                "result": "passed",
+                "review_status": "reviewed",
+                "started_at": "2026-11-18T00:00:00Z",
+                "completed_at": "2026-11-18T00:01:00Z",
+                "executed_by": "Synthetic operator",
+                "validated_at": "2026-11-18T00:02:00Z",
+                "validated_by": "Synthetic reviewer",
+                "review_reference": "fixture",
+                "software": {"joshua_commit": "0" * 40},
+                "setup": {"configuration": [{"sha256": "1" * 64}]},
+                "checks": [
+                    {
+                        "check_id": "check",
+                        "outcome": "passed",
+                        "evidence_ids": ["fixture"],
+                    }
+                ],
+                "evidence": [
+                    {
+                        "id": "fixture",
+                        "availability": "inline",
+                        "notes": "synthetic fixture",
+                        "sha256": sha256(b"synthetic fixture").hexdigest(),
+                    }
+                ],
+                "specification": {
+                    "checks": [{"id": "check", "capability": "fixture-capability"}]
+                },
+            }
+        ]
+        record["support_history"] = [
+            {
+                "id": "fixture-assessment",
+                "status": "supported",
+                "capabilities": ["fixture-capability"],
+                "run_ids": ["fixture-run"],
+                "validated_at": "2026-11-18T00:03:00Z",
+                "validated_by": "Synthetic reviewer",
+                "review_reference": "fixture",
+                "supersedes": None,
+            }
+        ]
+        return record
+
+    def software_record(self, ident="capture-library"):
+        return {
+            "schema_version": 2,
+            "id": ident,
+            "kind": "software",
+            "manufacturer": "Vendor",
+            "model": "Capture",
+            "aliases": ["Record alias"],
+            "capabilities": ["fixture-capability"],
+            "category_details": {
+                "category": "Sensor capture",
+                "description": "Synthetic device software",
+            },
+            "integration": {
+                "status": "candidate",
+                "implemented": True,
+                "implementations": ["robot/capture.cc"],
+            },
+        }
+
+    def write_software(self, record):
+        self.write(
+            "docs/hardware_catalog/software/" + record["id"] + ".json",
+            json.dumps(record),
+        )
+
+    def test_legacy_attestation_requires_exact_existing_model_and_scope(self):
+        record = copy.deepcopy(self.device)
+        record.update(id="pjrc-teensy-41", capabilities=["usb-serial"])
+        record["integration"].update(
+            implemented=True,
+            legacy_attestation=dict(
+                generator.LEGACY_ATTESTATION, capabilities=["usb-serial"]
+            ),
+        )
+        self.assertTrue(generator.qualified(record, set()))
+        record["id"] = "unlisted-board"
+        self.assertFalse(generator.qualified(record, set()))
+        record["id"] = "pjrc-teensy-41"
+        record["kind"] = "software"
+        self.assertFalse(generator.qualified(record, set()))
+
+    def test_policy_imports_and_qualifies_only_authoritative_records(self):
+        self.enable_policy()
+        self.write_device(self.qualification_record(self.device))
+        self.write_software(self.qualification_record(self.software_record()))
+        self.write_software(self.software_record("another-candidate"))
+        self.commit()
+        result = self.build()
+        self.assertEqual(result["qualification_policy_version"], 2)
+        self.assertTrue(result["hardware"][0]["integrated"])
+        software = {entry["id"]: entry for entry in result["software"]}
+        self.assertEqual(set(software), {"capture-library", "another-candidate"})
+        self.assertTrue(software["capture-library"]["integrated"])
+        self.assertFalse(software["another-candidate"]["integrated"])
+        self.assertIn("Record alias", software["capture-library"]["aliases"])
+        self.assertTrue(
+            software["capture-library"]["implementation_url"].endswith(
+                "/software/capture-library.json"
+            )
+        )
+        self.assertNotIn("Synthetic reviewer", json.dumps(result))
+
+    def test_policy_legacy_mapping_never_positive(self):
+        self.enable_policy()
+        self.commit()
+        result = self.build()
+        self.assertFalse(result["hardware"][0]["integrated"])
+        self.assertFalse(result["software"][0]["integrated"])
+        self.assertTrue(
+            result["software"][0]["implementation_url"].endswith("/robot/capture.cc")
+        )
+
+    def test_integrated_record_requires_current_reviewed_evidence(self):
+        self.enable_policy()
+        fixture = self.qualification_record(self.device)
+        for failure in (
+            "status",
+            "context",
+            "provenance",
+            "review",
+            "evidence",
+            "configuration",
+            "support",
+            "conflict",
+        ):
+            with self.subTest(failure=failure):
+                record = copy.deepcopy(fixture)
+                run = record["validation_history"][0]
+                if failure == "status":
+                    record["integration"]["implemented"] = False
+                elif failure == "context":
+                    run["validation_context"] = "joshua_software"
+                elif failure == "provenance":
+                    run["provenance"] = "historical"
+                elif failure == "review":
+                    run["review_status"] = "unreviewed"
+                elif failure == "evidence":
+                    run["evidence"][0]["availability"] = "not_retained"
+                elif failure == "configuration":
+                    run["setup"]["configuration"] = []
+                elif failure == "support":
+                    record["support_history"][0]["capabilities"] = ["untested"]
+                else:
+                    negative = dict(
+                        record["support_history"][0],
+                        id="regression",
+                        status="regression",
+                    )
+                    record["support_history"].append(negative)
+                self.write_device(record)
+                self.commit()
+                with self.assertRaisesRegex(ValueError, "qualifying evidence"):
+                    self.build()
+
+    def test_unsupported_policy_is_rejected(self):
+        self.enable_policy()
+        self.write("docs/hardware_catalog/qualification/policy.json", '{"version": 99}')
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "qualification policy"):
+            self.build()
 
     def test_candidates_and_catalog_statuses_are_preserved(self):
         candidate = copy.deepcopy(self.targets["hardware"][0])
